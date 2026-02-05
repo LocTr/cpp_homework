@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<cvrp_solution instance="../task3/CVRP3.xml">
+	<summary total_distance="73.254831999999979" optimality_gap_percent="0" vehicles_used="1" solving_time_seconds="73" status="optimal" />
+	<routes>
+		<route vehicle_id="0" distance="73.254831999999993">
+			<node_sequence>
+				<node id="0" />
+				<node id="40" />
+				<node id="41" />
+				<node id="42" />
+				<node id="8" />
+				<node id="6" />
+				<node id="7" />
+				<node id="9" />
+				<node id="39" />
+				<node id="0" />
+				<node id="5" />
+				<node id="4" />
+				<node id="3" />
+				<node id="2" />
+				<node id="1" />
+				<node id="0" />
+			</node_sequence>
+			<arcs>
+				<arc from="0" to="40" distance="14.142135" />
+				<arc from="40" to="41" distance="2" />
+				<arc from="41" to="42" distance="4.8284269999999996" />
+				<arc from="42" to="8" distance="10.485281000000001" />
+				<arc from="8" to="6" distance="4" />
+				<arc from="6" to="7" distance="2" />
+				<arc from="7" to="9" distance="4.8284269999999996" />
+				<arc from="9" to="39" distance="5.656854" />
+				<arc from="39" to="0" distance="13.313708" />
+				<arc from="0" to="5" distance="2" />
+				<arc from="5" to="4" distance="2" />
+				<arc from="4" to="3" distance="2" />
+				<arc from="3" to="2" distance="2" />
+				<arc from="2" to="1" distance="2" />
+				<arc from="1" to="0" distance="2" />
+			</arcs>
+		</route>
+	</routes>
+</cvrp_solution>
