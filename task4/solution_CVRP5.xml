@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<cvrp_solution instance="../task3/CVRP5.xml">
+	<summary total_distance="124.05903499999999" optimality_gap_percent="45.767596797910059" vehicles_used="1" solving_time_seconds="7200" status="feasible" />
+	<routes>
+		<route vehicle_id="0" distance="124.05903500000002">
+			<node_sequence>
+				<node id="0" />
+				<node id="1" />
+				<node id="2" />
+				<node id="3" />
+				<node id="4" />
+				<node id="5" />
+				<node id="22" />
+				<node id="24" />
+				<node id="23" />
+				<node id="25" />
+				<node id="26" />
+				<node id="27" />
+				<node id="28" />
+				<node id="29" />
+				<node id="30" />
+				<node id="31" />
+				<node id="32" />
+				<node id="6" />
+				<node id="7" />
+				<node id="8" />
+				<node id="9" />
+				<node id="39" />
+				<node id="40" />
+				<node id="41" />
+				<node id="42" />
+				<node id="0" />
+			</node_sequence>
+			<arcs>
+				<arc from="0" to="1" distance="2" />
+				<arc from="1" to="2" distance="2" />
+				<arc from="2" to="3" distance="2" />
+				<arc from="3" to="4" distance="2" />
+				<arc from="4" to="5" distance="2" />
+				<arc from="5" to="22" distance="18.110769999999999" />
+				<arc from="22" to="24" distance="4" />
+				<arc from="24" to="23" distance="2" />
+				<arc from="23" to="25" distance="4" />
+				<arc from="25" to="26" distance="2" />
+				<arc from="26" to="27" distance="24.492422000000001" />
+				<arc from="27" to="28" distance="2" />
+				<arc from="28" to="29" distance="2" />
+				<arc from="29" to="30" distance="6" />
+				<arc from="30" to="31" distance="2" />
+				<arc from="31" to="32" distance="2" />
+				<arc from="32" to="6" distance="10" />
+				<arc from="6" to="7" distance="2" />
+				<arc from="7" to="8" distance="2" />
+				<arc from="8" to="9" distance="2.828427" />
+				<arc from="9" to="39" distance="5.656854" />
+				<arc from="39" to="40" distance="4.8284269999999996" />
+				<arc from="40" to="41" distance="2" />
+				<arc from="41" to="42" distance="4.8284269999999996" />
+				<arc from="42" to="0" distance="11.313708" />
+			</arcs>
+		</route>
+	</routes>
+</cvrp_solution>
