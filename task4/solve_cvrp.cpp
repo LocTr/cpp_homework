@@ -10,8 +10,8 @@
 
 using namespace std;
 
-const double MyBigM = 100000.0;
-const double TIME_LIMIT = 7200.0; // 2 hours in seconds
+const double BIG_M = 100000.0;
+const double TIME_LIMIT = 7200.0;
 
 struct Customer {
     int id;
@@ -33,13 +33,13 @@ struct CVRPInstance {
         if (distances.find(key) != distances.end()) {
             return distances.at(key);
         }
-        return MyBigM; // No arc exists
+        return BIG_M;
     }
 };
 
 struct Route {
     int vehicleId;
-    vector<int> nodes; // sequence of customer IDs
+    vector<int> nodes;
     double distance;
 };
 
@@ -52,11 +52,6 @@ struct CVRPSolution {
     double solvingTime;
     bool optimal;
 };
-
-// Helper function to convert int to string
-string itos(int i) {
-    return to_string(i);
-}
 
 // Read CVRP instance from XML
 CVRPInstance readCVRPInstance(const string& filename) {
@@ -102,23 +97,17 @@ CVRPInstance readCVRPInstance(const string& filename) {
         instance.distances[make_pair(from, to)] = distance;
     }
     
-    cout << "Loaded instance: " << filename << endl;
-    cout << "  Depot: " << instance.depotId << endl;
-    cout << "  Customers: " << instance.customers.size() << endl;
-    cout << "  Vehicles: " << instance.numVehicles << " (capacity: " << instance.vehicleCapacity << ")" << endl;
-    cout << "  Arcs: " << instance.distances.size() << endl;
+    cout << "Loaded: " << filename << " (" << instance.customers.size() << " customers)" << endl;
     
     return instance;
 }
 
-// Solve CVRP using SCIP
 CVRPSolution solveCVRP(CVRPInstance& instance) {
     CVRPSolution solution;
     solution.instanceName = instance.filename;
     
-    cout << "\n=== Solving CVRP: " << instance.filename << " ===" << endl;
+    cout << "\nSolving: " << instance.filename << endl;
     
-    // Create all node IDs (depot + customers)
     vector<int> allNodes;
     allNodes.push_back(instance.depotId);
     for (const auto& c : instance.customers) {
@@ -128,16 +117,13 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
     int n = allNodes.size();
     int K = instance.numVehicles;
     
-    // Create SCIP environment
     SCIP* scip = nullptr;
     SCIPcreate(&scip);
     SCIPincludeDefaultPlugins(scip);
     SCIPcreateProbBasic(scip, ("CVRP_" + instance.filename).c_str());
-    
-    // Set time limit
     SCIPsetRealParam(scip, "limits/time", TIME_LIMIT);
     
-    // Create routing variables X[i][j][k]
+    // Routing variables X[i][j][k]
     map<tuple<int, int, int>, SCIP_VAR*> X;
     
     for (int i = 0; i < n; i++) {
@@ -149,7 +135,7 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
                 
                 for (int k = 0; k < K; k++) {
                     SCIP_VAR* var = nullptr;
-                    string varName = "X_" + itos(nodeI) + "_" + itos(nodeJ) + "_" + itos(k);
+                    string varName = "X_" + to_string(nodeI) + "_" + to_string(nodeJ) + "_" + to_string(k);
                     
                     SCIPcreateVarBasic(scip, &var, varName.c_str(),
                                       0.0, 1.0, cost, SCIP_VARTYPE_BINARY);
@@ -160,12 +146,12 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
         }
     }
     
-    // Create position variables U[i][k] for subtour elimination
+    // Position variables U[i][k] for MTZ constraints
     map<pair<int, int>, SCIP_VAR*> U;
-    for (int i = 1; i < n; i++) { // Skip depot
+    for (int i = 1; i < n; i++) {
         for (int k = 0; k < K; k++) {
             SCIP_VAR* var = nullptr;
-            string varName = "U_" + itos(allNodes[i]) + "_" + itos(k);
+            string varName = "U_" + to_string(allNodes[i]) + "_" + to_string(k);
             
             SCIPcreateVarBasic(scip, &var, varName.c_str(),
                               1.0, (double)n, 0.0, SCIP_VARTYPE_CONTINUOUS);
@@ -174,10 +160,10 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
         }
     }
     
-    // Constraint 1: Each customer must be visited exactly once
+    // Each customer visited once
     for (int i = 1; i < n; i++) {
         SCIP_CONS* cons = nullptr;
-        string consName = "VisitCustomer_" + itos(allNodes[i]);
+        string consName = "Visit_" + to_string(allNodes[i]);
         
         SCIPcreateConsBasicLinear(scip, &cons, consName.c_str(),
                                   0, nullptr, nullptr, 1.0, 1.0);
@@ -197,11 +183,11 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
         SCIPreleaseCons(scip, &cons);
     }
     
-    // Constraint 2: Flow conservation for each vehicle
+    // Flow conservation
     for (int k = 0; k < K; k++) {
         for (int i = 0; i < n; i++) {
             SCIP_CONS* cons = nullptr;
-            string consName = "FlowConserv_" + itos(allNodes[i]) + "_" + itos(k);
+            string consName = "Flow_" + to_string(allNodes[i]) + "_" + to_string(k);
             
             SCIPcreateConsBasicLinear(scip, &cons, consName.c_str(),
                                       0, nullptr, nullptr, 0.0, 0.0);
@@ -215,8 +201,6 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
                     }
                 }
             }
-            
-            // Outgoing arcs
             for (int j = 0; j < n; j++) {
                 if (i != j) {
                     auto key = make_tuple(i, j, k);
@@ -231,10 +215,10 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
         }
     }
     
-    // Constraint 3: Vehicle capacity
+    // Capacity constraints
     for (int k = 0; k < K; k++) {
         SCIP_CONS* cons = nullptr;
-        string consName = "Capacity_" + itos(k);
+        string consName = "Cap_" + to_string(k);
         
         SCIPcreateConsBasicLinear(scip, &cons, consName.c_str(),
                                   0, nullptr, nullptr, 0.0, instance.vehicleCapacity);
@@ -255,16 +239,16 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
         SCIPreleaseCons(scip, &cons);
     }
     
-    // Constraint 4: Subtour elimination (MTZ constraints)
+    // MTZ subtour elimination
     for (int i = 1; i < n; i++) {
         for (int j = 1; j < n; j++) {
             if (i != j) {
                 for (int k = 0; k < K; k++) {
                     SCIP_CONS* cons = nullptr;
-                    string consName = "MTZ_" + itos(allNodes[i]) + "_" + itos(allNodes[j]) + "_" + itos(k);
+                    string consName = "MTZ_" + to_string(allNodes[i]) + "_" + to_string(allNodes[j]) + "_" + to_string(k);
                     
                     SCIPcreateConsBasicLinear(scip, &cons, consName.c_str(),
-                                              0, nullptr, nullptr, -MyBigM, (double)n);
+                                              0, nullptr, nullptr, -BIG_M, (double)n);
                     
                     auto keyU_i = make_pair(i, k);
                     auto keyU_j = make_pair(j, k);
@@ -283,14 +267,9 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
         }
     }
     
-    // Set objective sense
     SCIPsetObjsense(scip, SCIP_OBJSENSE_MINIMIZE);
-    
-    // Solve
-    cout << "Starting optimization (time limit: " << TIME_LIMIT << "s)..." << endl;
+    cout << "Optimizing (" << TIME_LIMIT/60 << " min limit)..." << endl;
     SCIPsolve(scip);
-    
-    // Extract solution
     SCIP_SOL* sol = SCIPgetBestSol(scip);
     
     if (sol != nullptr) {
@@ -299,14 +278,11 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
         solution.solvingTime = SCIPgetSolvingTime(scip);
         solution.optimal = (SCIPgetStatus(scip) == SCIP_STATUS_OPTIMAL);
         
-        cout << "\n=== Solution Found ===" << endl;
-        cout << "Status: " << (solution.optimal ? "OPTIMAL" : "FEASIBLE") << endl;
-        cout << "Total Distance: " << fixed << setprecision(2) << solution.totalDistance << endl;
-        cout << "Optimality Gap: " << fixed << setprecision(2) << solution.optimality_gap << "%" << endl;
-        cout << "Solving Time: " << fixed << setprecision(2) << solution.solvingTime << "s" << endl;
-        
-        // Extract routes
-        map<int, vector<pair<int, int>>> vehicleArcs; // vehicle -> list of (from, to)
+        cout << (solution.optimal ? "Optimal" : "Feasible") << " solution found" << endl;
+        cout << "Distance: " << fixed << setprecision(2) << solution.totalDistance 
+             << ", Gap: " << fixed << setprecision(1) << solution.optimality_gap << "%"
+             << ", Time: " << fixed << setprecision(1) << solution.solvingTime << "s" << endl;
+        map<int, vector<pair<int, int>>> vehicleArcs;
         
         for (const auto& entry : X) {
             int i = get<0>(entry.first);
@@ -314,14 +290,9 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
             int k = get<2>(entry.first);
             
             if (SCIPgetSolVal(scip, sol, entry.second) > 0.5) {
-                int nodeI = allNodes[i];
-                int nodeJ = allNodes[j];
-                vehicleArcs[k].push_back(make_pair(nodeI, nodeJ));
-                cout << "  Vehicle " << k << ": " << nodeI << " -> " << nodeJ << endl;
+                vehicleArcs[k].push_back(make_pair(allNodes[i], allNodes[j]));
             }
         }
-        
-        // Build routes from arcs
         solution.numVehiclesUsed = 0;
         for (const auto& va : vehicleArcs) {
             if (!va.second.empty()) {
@@ -330,8 +301,6 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
                 Route route;
                 route.vehicleId = va.first;
                 route.distance = 0.0;
-                
-                // Build route sequence starting from depot
                 int current = instance.depotId;
                 route.nodes.push_back(current);
                 
@@ -355,24 +324,22 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
             }
         }
         
-        cout << "\nVehicles Used: " << solution.numVehiclesUsed << endl;
+        cout << "Routes (" << solution.numVehiclesUsed << " vehicles):" << endl;
         for (const auto& route : solution.routes) {
-            cout << "  Route (Vehicle " << route.vehicleId << "): ";
+            cout << "  v" << route.vehicleId << ": ";
             for (size_t i = 0; i < route.nodes.size(); i++) {
                 cout << route.nodes[i];
-                if (i < route.nodes.size() - 1) cout << " -> ";
+                if (i < route.nodes.size() - 1) cout << "->";
             }
-            cout << " | Distance: " << fixed << setprecision(2) << route.distance << endl;
+            cout << " (" << fixed << setprecision(1) << route.distance << ")" << endl;
         }
         
     } else {
-        cout << "No solution found!" << endl;
+        cout << "No solution found" << endl;
         solution.totalDistance = -1;
         solution.optimality_gap = 100.0;
         solution.numVehiclesUsed = 0;
     }
-    
-    // Release variables
     for (auto& entry : X) {
         SCIPreleaseVar(scip, &entry.second);
     }
@@ -385,36 +352,26 @@ CVRPSolution solveCVRP(CVRPInstance& instance) {
     return solution;
 }
 
-// Export solution to XML
 void exportSolutionToXML(const CVRPSolution& solution, const CVRPInstance& instance, const string& outputFilename) {
     pugi::xml_document doc;
-    
     pugi::xml_node root = doc.append_child("cvrp_solution");
     root.append_attribute("instance") = solution.instanceName.c_str();
-    
-    // Summary
     pugi::xml_node summary = root.append_child("summary");
     summary.append_attribute("total_distance") = solution.totalDistance;
     summary.append_attribute("optimality_gap_percent") = solution.optimality_gap;
     summary.append_attribute("vehicles_used") = solution.numVehiclesUsed;
     summary.append_attribute("solving_time_seconds") = solution.solvingTime;
     summary.append_attribute("status") = solution.optimal ? "optimal" : "feasible";
-    
-    // Routes
     pugi::xml_node routes = root.append_child("routes");
     for (const auto& route : solution.routes) {
         pugi::xml_node routeNode = routes.append_child("route");
         routeNode.append_attribute("vehicle_id") = route.vehicleId;
         routeNode.append_attribute("distance") = route.distance;
-        
-        // Node sequence
         pugi::xml_node sequence = routeNode.append_child("node_sequence");
         for (int nodeId : route.nodes) {
             pugi::xml_node node = sequence.append_child("node");
             node.append_attribute("id") = nodeId;
         }
-        
-        // Arcs for visualization
         pugi::xml_node arcs = routeNode.append_child("arcs");
         for (size_t i = 0; i < route.nodes.size() - 1; i++) {
             pugi::xml_node arc = arcs.append_child("arc");
@@ -424,10 +381,10 @@ void exportSolutionToXML(const CVRPSolution& solution, const CVRPInstance& insta
         }
     }
     
-    if (!doc.save_file(outputFilename.c_str())) {
-        cerr << "Failed to save solution to: " << outputFilename << endl;
+    if (doc.save_file(outputFilename.c_str())) {
+        cout << "Saved: " << outputFilename << endl;
     } else {
-        cout << "\nSolution exported to: " << outputFilename << endl;
+        cerr << "Error saving " << outputFilename << endl;
     }
 }
 
@@ -440,33 +397,24 @@ int main() {
         "../task3/CVRP5.xml"
     };
     
-    cout << "========================================" << endl;
-    cout << "  CVRP Solver using SCIP" << endl;
-    cout << "========================================" << endl;
+    cout << "CVRP Solver" << endl;
+    cout << "============" << endl;
     
     vector<CVRPSolution> allSolutions;
     
     for (const string& filename : instanceFiles) {
-        cout << "\n\n" << endl;
-        
-        // Read instance
+        cout << "\n" << endl;
         CVRPInstance instance = readCVRPInstance(filename);
-        
-        // Solve
         CVRPSolution solution = solveCVRP(instance);
         allSolutions.push_back(solution);
-        
-        // Export solution
         size_t lastSlash = filename.find_last_of("/\\");
         string baseName = (lastSlash != string::npos) ? filename.substr(lastSlash + 1) : filename;
         string outputFile = "solution_" + baseName;
         exportSolutionToXML(solution, instance, outputFile);
     }
     
-    // Summary report
-    cout << "\n\n========================================" << endl;
-    cout << "  SUMMARY OF ALL INSTANCES" << endl;
-    cout << "========================================" << endl;
+    cout << "\n\nSUMMARY" << endl;
+    cout << "=======" << endl;
     cout << setw(15) << "Instance" 
          << setw(15) << "Distance" 
          << setw(15) << "Gap (%)"
