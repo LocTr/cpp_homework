@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<cvrp_instance>
+	<depot id="0" x="1" y="1" />
+	<fleet num_vehicles="5" capacity="15" />
+	<customers>
+		<customer id="6" x="7" y="1" demand="0.5" />
+		<customer id="7" x="7" y="3" demand="0.25" />
+		<customer id="8" x="7" y="5" demand="0.25" />
+		<customer id="9" x="5" y="3" demand="0.5" />
+	</customers>
+	<network>
+		<arc from="0" to="6" distance="25.798988999999999" />
+		<arc from="0" to="7" distance="23.798988999999999" />
+		<arc from="0" to="8" distance="21.798988999999999" />
+		<arc from="0" to="9" distance="18.970562000000001" />
+		<arc from="6" to="0" distance="25.798988999999999" />
+		<arc from="6" to="7" distance="2" />
+		<arc from="6" to="8" distance="4" />
+		<arc from="6" to="9" distance="6.8284269999999996" />
+		<arc from="7" to="0" distance="23.798988999999999" />
+		<arc from="7" to="6" distance="2" />
+		<arc from="7" to="8" distance="2" />
+		<arc from="7" to="9" distance="4.8284269999999996" />
+		<arc from="8" to="0" distance="21.798988999999999" />
+		<arc from="8" to="6" distance="4" />
+		<arc from="8" to="7" distance="2" />
+		<arc from="8" to="9" distance="2.828427" />
+		<arc from="9" to="0" distance="18.970562000000001" />
+		<arc from="9" to="6" distance="6.8284269999999996" />
+		<arc from="9" to="7" distance="4.8284269999999996" />
+		<arc from="9" to="8" distance="2.828427" />
+	</network>
+</cvrp_instance>

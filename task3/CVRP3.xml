@@ -1,0 +1,204 @@
+<?xml version="1.0"?>
+<cvrp_instance>
+	<depot id="0" x="1" y="1" />
+	<fleet num_vehicles="5" capacity="15" />
+	<customers>
+		<customer id="6" x="7" y="1" demand="0.5" />
+		<customer id="7" x="7" y="3" demand="0.25" />
+		<customer id="8" x="7" y="5" demand="0.25" />
+		<customer id="9" x="5" y="3" demand="0.5" />
+		<customer id="39" x="9" y="7" demand="0.5" />
+		<customer id="40" x="11" y="11" demand="0.25" />
+		<customer id="41" x="9" y="11" demand="0.25" />
+		<customer id="42" x="9" y="9" demand="0.5" />
+		<customer id="1" x="3" y="1" demand="0.25" />
+		<customer id="2" x="3" y="3" demand="0.5" />
+		<customer id="3" x="3" y="5" demand="0.75" />
+		<customer id="4" x="1" y="5" demand="1" />
+		<customer id="5" x="1" y="3" demand="0.75" />
+	</customers>
+	<network>
+		<arc from="0" to="1" distance="2" />
+		<arc from="0" to="2" distance="4" />
+		<arc from="0" to="3" distance="6" />
+		<arc from="0" to="4" distance="4" />
+		<arc from="0" to="5" distance="2" />
+		<arc from="0" to="6" distance="25.798988999999999" />
+		<arc from="0" to="7" distance="23.798988999999999" />
+		<arc from="0" to="8" distance="21.798988999999999" />
+		<arc from="0" to="9" distance="18.970562000000001" />
+		<arc from="0" to="39" distance="13.313708" />
+		<arc from="0" to="40" distance="14.142135" />
+		<arc from="0" to="41" distance="16.142135" />
+		<arc from="0" to="42" distance="11.313708" />
+		<arc from="1" to="0" distance="2" />
+		<arc from="1" to="2" distance="2" />
+		<arc from="1" to="3" distance="4" />
+		<arc from="1" to="4" distance="6" />
+		<arc from="1" to="5" distance="4" />
+		<arc from="1" to="6" distance="27.798988999999999" />
+		<arc from="1" to="7" distance="25.798988999999999" />
+		<arc from="1" to="8" distance="23.798988999999999" />
+		<arc from="1" to="9" distance="20.970562000000001" />
+		<arc from="1" to="39" distance="15.313708" />
+		<arc from="1" to="40" distance="16.142135" />
+		<arc from="1" to="41" distance="18.142135" />
+		<arc from="1" to="42" distance="13.313708" />
+		<arc from="2" to="0" distance="4" />
+		<arc from="2" to="1" distance="2" />
+		<arc from="2" to="3" distance="2" />
+		<arc from="2" to="4" distance="4" />
+		<arc from="2" to="5" distance="6" />
+		<arc from="2" to="6" distance="29.798988999999999" />
+		<arc from="2" to="7" distance="27.798988999999999" />
+		<arc from="2" to="8" distance="25.798988999999999" />
+		<arc from="2" to="9" distance="22.970562000000001" />
+		<arc from="2" to="39" distance="17.313707999999998" />
+		<arc from="2" to="40" distance="18.142135" />
+		<arc from="2" to="41" distance="20.142135" />
+		<arc from="2" to="42" distance="15.313708" />
+		<arc from="3" to="0" distance="6" />
+		<arc from="3" to="1" distance="4" />
+		<arc from="3" to="2" distance="2" />
+		<arc from="3" to="4" distance="2" />
+		<arc from="3" to="5" distance="4" />
+		<arc from="3" to="6" distance="31.798988999999999" />
+		<arc from="3" to="7" distance="29.798988999999999" />
+		<arc from="3" to="8" distance="27.798988999999999" />
+		<arc from="3" to="9" distance="24.970561999999997" />
+		<arc from="3" to="39" distance="19.313707999999998" />
+		<arc from="3" to="40" distance="20.142135" />
+		<arc from="3" to="41" distance="22.142134999999996" />
+		<arc from="3" to="42" distance="17.313707999999998" />
+		<arc from="4" to="0" distance="4" />
+		<arc from="4" to="1" distance="6" />
+		<arc from="4" to="2" distance="4" />
+		<arc from="4" to="3" distance="2" />
+		<arc from="4" to="5" distance="2" />
+		<arc from="4" to="6" distance="29.798988999999999" />
+		<arc from="4" to="7" distance="27.798988999999999" />
+		<arc from="4" to="8" distance="25.798988999999999" />
+		<arc from="4" to="9" distance="22.970562000000001" />
+		<arc from="4" to="39" distance="17.313707999999998" />
+		<arc from="4" to="40" distance="18.142135" />
+		<arc from="4" to="41" distance="20.142135" />
+		<arc from="4" to="42" distance="15.313708" />
+		<arc from="5" to="0" distance="2" />
+		<arc from="5" to="1" distance="4" />
+		<arc from="5" to="2" distance="6" />
+		<arc from="5" to="3" distance="4" />
+		<arc from="5" to="4" distance="2" />
+		<arc from="5" to="6" distance="27.798988999999999" />
+		<arc from="5" to="7" distance="25.798988999999999" />
+		<arc from="5" to="8" distance="23.798988999999999" />
+		<arc from="5" to="9" distance="20.970562000000001" />
+		<arc from="5" to="39" distance="15.313708" />
+		<arc from="5" to="40" distance="16.142135" />
+		<arc from="5" to="41" distance="18.142135" />
+		<arc from="5" to="42" distance="13.313708" />
+		<arc from="6" to="0" distance="25.798988999999999" />
+		<arc from="6" to="1" distance="27.798988999999999" />
+		<arc from="6" to="2" distance="29.798988999999999" />
+		<arc from="6" to="3" distance="31.798988999999999" />
+		<arc from="6" to="4" distance="29.798988999999999" />
+		<arc from="6" to="5" distance="27.798988999999999" />
+		<arc from="6" to="7" distance="2" />
+		<arc from="6" to="8" distance="4" />
+		<arc from="6" to="9" distance="6.8284269999999996" />
+		<arc from="6" to="39" distance="12.485281000000001" />
+		<arc from="6" to="40" distance="17.313708000000002" />
+		<arc from="6" to="41" distance="19.313707999999998" />
+		<arc from="6" to="42" distance="14.485281000000001" />
+		<arc from="7" to="0" distance="23.798988999999999" />
+		<arc from="7" to="1" distance="25.798988999999999" />
+		<arc from="7" to="2" distance="27.798988999999999" />
+		<arc from="7" to="3" distance="29.798988999999999" />
+		<arc from="7" to="4" distance="27.798988999999999" />
+		<arc from="7" to="5" distance="25.798988999999999" />
+		<arc from="7" to="6" distance="2" />
+		<arc from="7" to="8" distance="2" />
+		<arc from="7" to="9" distance="4.8284269999999996" />
+		<arc from="7" to="39" distance="10.485281000000001" />
+		<arc from="7" to="40" distance="15.313708" />
+		<arc from="7" to="41" distance="17.313707999999998" />
+		<arc from="7" to="42" distance="12.485281000000001" />
+		<arc from="8" to="0" distance="21.798988999999999" />
+		<arc from="8" to="1" distance="23.798988999999999" />
+		<arc from="8" to="2" distance="25.798988999999999" />
+		<arc from="8" to="3" distance="27.798988999999999" />
+		<arc from="8" to="4" distance="25.798988999999999" />
+		<arc from="8" to="5" distance="23.798988999999999" />
+		<arc from="8" to="6" distance="4" />
+		<arc from="8" to="7" distance="2" />
+		<arc from="8" to="9" distance="2.828427" />
+		<arc from="8" to="39" distance="8.4852810000000005" />
+		<arc from="8" to="40" distance="13.313708" />
+		<arc from="8" to="41" distance="15.313708" />
+		<arc from="8" to="42" distance="10.485281000000001" />
+		<arc from="9" to="0" distance="18.970562000000001" />
+		<arc from="9" to="1" distance="20.970562000000001" />
+		<arc from="9" to="2" distance="22.970562000000001" />
+		<arc from="9" to="3" distance="24.970561999999997" />
+		<arc from="9" to="4" distance="22.970562000000001" />
+		<arc from="9" to="5" distance="20.970562000000001" />
+		<arc from="9" to="6" distance="6.8284269999999996" />
+		<arc from="9" to="7" distance="4.8284269999999996" />
+		<arc from="9" to="8" distance="2.828427" />
+		<arc from="9" to="39" distance="5.656854" />
+		<arc from="9" to="40" distance="10.485281000000001" />
+		<arc from="9" to="41" distance="12.485281000000001" />
+		<arc from="9" to="42" distance="7.656854" />
+		<arc from="39" to="0" distance="13.313708" />
+		<arc from="39" to="1" distance="15.313708" />
+		<arc from="39" to="2" distance="17.313707999999998" />
+		<arc from="39" to="3" distance="19.313707999999998" />
+		<arc from="39" to="4" distance="17.313707999999998" />
+		<arc from="39" to="5" distance="15.313708" />
+		<arc from="39" to="6" distance="12.485281000000001" />
+		<arc from="39" to="7" distance="10.485281000000001" />
+		<arc from="39" to="8" distance="8.4852810000000005" />
+		<arc from="39" to="9" distance="5.656854" />
+		<arc from="39" to="40" distance="4.8284269999999996" />
+		<arc from="39" to="41" distance="6.8284269999999996" />
+		<arc from="39" to="42" distance="2" />
+		<arc from="40" to="0" distance="14.142135" />
+		<arc from="40" to="1" distance="16.142135" />
+		<arc from="40" to="2" distance="18.142135" />
+		<arc from="40" to="3" distance="20.142135" />
+		<arc from="40" to="4" distance="18.142135" />
+		<arc from="40" to="5" distance="16.142135" />
+		<arc from="40" to="6" distance="17.313708000000002" />
+		<arc from="40" to="7" distance="15.313708" />
+		<arc from="40" to="8" distance="13.313708" />
+		<arc from="40" to="9" distance="10.485281000000001" />
+		<arc from="40" to="39" distance="4.8284269999999996" />
+		<arc from="40" to="41" distance="2" />
+		<arc from="40" to="42" distance="2.828427" />
+		<arc from="41" to="0" distance="16.142135" />
+		<arc from="41" to="1" distance="18.142135" />
+		<arc from="41" to="2" distance="20.142135" />
+		<arc from="41" to="3" distance="22.142134999999996" />
+		<arc from="41" to="4" distance="20.142135" />
+		<arc from="41" to="5" distance="18.142135" />
+		<arc from="41" to="6" distance="19.313707999999998" />
+		<arc from="41" to="7" distance="17.313707999999998" />
+		<arc from="41" to="8" distance="15.313708" />
+		<arc from="41" to="9" distance="12.485281000000001" />
+		<arc from="41" to="39" distance="6.8284269999999996" />
+		<arc from="41" to="40" distance="2" />
+		<arc from="41" to="42" distance="4.8284269999999996" />
+		<arc from="42" to="0" distance="11.313708" />
+		<arc from="42" to="1" distance="13.313708" />
+		<arc from="42" to="2" distance="15.313708" />
+		<arc from="42" to="3" distance="17.313707999999998" />
+		<arc from="42" to="4" distance="15.313708" />
+		<arc from="42" to="5" distance="13.313708" />
+		<arc from="42" to="6" distance="14.485281000000001" />
+		<arc from="42" to="7" distance="12.485281000000001" />
+		<arc from="42" to="8" distance="10.485281000000001" />
+		<arc from="42" to="9" distance="7.656854" />
+		<arc from="42" to="39" distance="2" />
+		<arc from="42" to="40" distance="2.828427" />
+		<arc from="42" to="41" distance="4.8284269999999996" />
+	</network>
+</cvrp_instance>
